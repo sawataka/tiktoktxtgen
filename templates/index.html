@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Text Generator - SNS投稿文自動生成</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">📱 TikTok Text Generator</h1>
+                <p class="subtitle">記事をSNS向け短文に自動変換</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- 入力セクション -->
+            <section class="input-section">
+                <div class="section-card">
+                    <h2 class="section-title">📝 記事を入力</h2>
+                    
+                    <div class="form-group">
+                        <label for="article-title" class="label">記事タイトル（オプション）</label>
+                        <input 
+                            type="text" 
+                            id="article-title" 
+                            class="input-field" 
+                            placeholder="例：AIが変える未来のビジネス戦略"
+                            maxlength="200"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="article-text" class="label">記事本文</label>
+                        <textarea 
+                            id="article-text" 
+                            class="textarea-field" 
+                            placeholder="ここに記事をコピペしてください（最大10,000文字）"
+                            maxlength="10000"
+                            rows="8"
+                        ></textarea>
+                        <div class="char-count">
+                            <span id="char-count">0</span> / 10,000 文字
+                        </div>
+                    </div>
+
+                    <button id="analyze-btn" class="btn btn-primary">
+                        <span class="btn-icon">✨</span> 分析を実行
+                    </button>
+                </div>
+            </section>
+
+            <!-- ローディング表示 -->
+            <div id="loading-spinner" class="loading-spinner hidden">
+                <div class="spinner"></div>
+                <p>分析中...</p>
+            </div>
+
+            <!-- エラー表示 -->
+            <div id="error-message" class="error-message hidden"></div>
+
+            <!-- 結果セクション -->
+            <section id="results-section" class="results-section hidden">
+                <div class="results-container">
+                    <!-- 要約とインサイト -->
+                    <div class="result-card">
+                        <div class="result-header">
+                            <h3 class="result-title">📊 要約とインサイト</h3>
+                            <button class="copy-btn" data-target="summary-text" title="コピー">📋</button>
+                        </div>
+                        <div class="result-content">
+                            <p id="summary-text" class="result-text"></p>
+                        </div>
+                    </div>
+
+                    <!-- SNS論点抽出 -->
+                    <div class="result-card">
+                        <div class="result-header">
+                            <h3 class="result-title">💬 SNS論点・議論箇所</h3>
+                            <button class="copy-btn" data-target="discussion-list" title="コピー">📋</button>
+                        </div>
+                        <div class="result-content">
+                            <ul id="discussion-list" class="discussion-list"></ul>
+                        </div>
+                    </div>
+
+                    <!-- SNS投稿文 -->
+                    <div class="result-card highlighted">
+                        <div class="result-header">
+                            <h3 class="result-title">📢 SNS投稿文（160-300文字）</h3>
+                            <button class="copy-btn" data-target="social-post-text" title="コピー">📋</button>
+                        </div>
+                        <div class="result-content">
+                            <p id="social-post-text" class="result-text social-post"></p>
+                            <div class="char-count">
+                                <span id="post-char-count">0</span> 文字
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 投稿文構成指示（任意）とアクションボタン -->
+                <div class="section-card">
+                    <div class="form-group">
+                        <label for="post-instructions" class="label">投稿文の構成指示（任意）</label>
+                        <textarea id="post-instructions" class="textarea-field" rows="3" placeholder="例：冒頭は挑発的に、中央で事実を簡潔に述べ、最後は判断を示す"></textarea>
+                        <div class="char-count">
+                            <small>この指示は投稿文のみの再生成に使われます。</small>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="reset-btn" class="btn btn-secondary">↺ リセット</button>
+                        <button id="copy-post-btn" class="btn btn-primary">📋 投稿文をコピー</button>
+                        <button id="regenerate-post-btn" class="btn">🔄 投稿文を再生成</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Google Gemini API</p>
+            <p class="footer-note">※ このツールは記事の自動分析を行うものです。最終的な投稿前に内容をご確認ください。</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
