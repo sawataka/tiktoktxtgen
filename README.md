@@ -28,7 +28,7 @@ Google Gemini APIを活用し、ネット記事をSNS向けの短文に自動変
 ### 1. リポジトリのクローン
 
 ```bash
-cd h:\python_workspace\tiktoktxtgen
+cd yourdirectory\tiktoktxtgen
 ```
 
 ### 2. 仮想環境の作成（推奨）
